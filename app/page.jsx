@@ -28,8 +28,8 @@ export default function Page() {
   return (
     <main className="overflow-x-hidden">
       {/* ===== Home (this file IS the Home page) ===== */}
-      <section id="home" className="min-h-screen w-full bg-transparent text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-full flex flex-col justify-center">
+      <section id="home" className="w-full bg-transparent text-white  sm:py-7">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col justify-center">
           <div className="flex flex-col xl:flex-row items-center justify-between gap-8 xl:gap-0 py-12 sm:py-16 xl:py-24">
             {/* Text */}
             <motion.div
@@ -47,7 +47,7 @@ export default function Page() {
               </h1>
               <p className="mb-6 sm:mb-8 text-sm sm:text-base text-white/70 leading-relaxed px-4 sm:px-0">
                 I specialize in crafting elegant, performant, and scalable web
-                applications using modern stacks. With expertise in Next.js,
+                applications using modern stacks. With expertise in
                 React, Node.js, and Tailwind CSS, I deliver solutions that merge
                 functionality with outstanding user experience.
               </p>

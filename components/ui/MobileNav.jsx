@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Sheet,
   SheetContent,
@@ -19,22 +19,43 @@ const links = [
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("#home")
+
+  useEffect(() => {
+    const sectionIds = links.map((link) => link.hash.replace("#", ""));
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length) {
+          const highest = visible.reduce((a, b) =>
+            a.intersectionRatio > b.intersectionRatio ? a : b
+          );
+          setActiveHash(`#${highest.target.id}`);
+        }
+      },
+      { root: null, rootMargin: "-40% 0px -55% 0px", threshold: 0.25 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const goTo = (hash) => {
-    // Close the sheet first
     setOpen(false);
 
-    // After the close animation, scroll smoothly
-    // (small timeout so the drawer unmounts before scrolling)
     setTimeout(() => {
       const el = document.querySelector(hash);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
-        // reflect the hash in the URL (no page reload)
         const path = window.location.pathname;
         window.history.replaceState(null, "", `${path}${hash}`);
       } else {
-        // Fallback: force navigation to root + hash
         window.location.assign(`/${hash}`);
       }
     }, 150);
@@ -65,7 +86,9 @@ export default function MobileNav() {
             <button
               key={l.hash}
               onClick={() => goTo(l.hash)}
-              className="text-xl capitalize transition-all hover:text-accent"
+              className={`text-xl capitalize transition-all ${
+                activeHash === l.hash ? "text-accent font-semibold" : "text-white/80 hover:text-accent"
+              }`}
             >
               {l.name}
             </button>

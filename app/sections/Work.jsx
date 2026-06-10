@@ -91,7 +91,7 @@ export default function Work() {
       id="work"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="min-h-screen flex flex-col justify-center py-12 sm:py-16 xl:px-0 scroll-mt-24"
+      className="xl:min-h-screen flex flex-col justify-center py-10 sm:py-14 xl:px-0 scroll-mt-24"
     >
       <div className="container mx-auto px-4 sm:px-6">
 

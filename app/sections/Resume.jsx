@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  FaHtml5, FaCss3, FaJs, FaReact, FaFigma, FaNodeJs, FaGitAlt,
+  FaHtml5, FaCss3, FaJs, FaReact, FaNodeJs, FaGitAlt,
 } from "react-icons/fa";
 import {
   SiTailwindcss, SiNextdotjs, SiMongodb, SiPostgresql,
@@ -94,9 +94,7 @@ const Skill = {
     { icon: <FaHtml5 />, name: "HTML5" },
     { icon: <FaCss3 />, name: "CSS3" },
     { icon: <FaJs />, name: "JavaScript (ES6+)" },
-    { icon: <SiTypescript />, name: "TypeScript" },
     { icon: <FaReact />, name: "React.js" },
-    { icon: <SiNextdotjs />, name: "Next.js" },
     { icon: <SiTailwindcss />, name: "Tailwind CSS" },
 
     // Backend
@@ -105,15 +103,12 @@ const Skill = {
 
     // Database
     { icon: <SiMongodb />, name: "MongoDB" },
-    { icon: <SiPostgresql />, name: "PostgreSQL" },
 
     // Tools & Deployment
     { icon: <FaGitAlt />, name: "Git & GitHub" },
-    { icon: <SiVercel />, name: "Vercel / Netlify" },
-    { icon: <FaFigma />, name: "Figma (UI/Prototyping)" },
+    
 
     // Others
-    { icon: <></>, name: "Authentication (JWT / NextAuth)" },
     { icon: <></>, name: "Stripe Payments" },
   ],
 };
@@ -170,7 +165,7 @@ export default function Resume() {
         opacity: 1,
         transition: { delay: 0.15, duration: 0.4, ease: "easeIn" },
       }}
-      className="min-h-screen flex flex-col items-center justify-center py-12 xl:py-0 scroll-mt-24"
+      className="xl:min-h-screen flex flex-col items-center justify-center py-10 xl:py-0 scroll-mt-24"
     >
       <div className="container mx-auto">
 

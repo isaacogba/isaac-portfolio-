@@ -67,7 +67,7 @@ const Contact = () => {
       id="contact"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { delay: 0.2, duration: 0.4, ease: "easeIn" } }}
-      className="py-12 sm:py-16 min-h-screen scroll-mt-24 flex items-center"
+      className="py-10 sm:py-14 xl:min-h-screen scroll-mt-24 flex items-center"
     >
       <div className="container mx-auto px-4 sm:px-6">
         {/* CONTACT HEADER */}

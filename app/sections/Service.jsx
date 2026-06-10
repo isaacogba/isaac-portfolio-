@@ -38,7 +38,7 @@ const services = [
 const Service = () => {
   return (
     // Make this the scroll target for the nav
-    <section id="service" className="min-h-screen w-full scroll-mt-24 py-12 sm:py-16">
+    <section id="service" className="xl:min-h-screen w-full scroll-mt-24 py-10 sm:py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Title */}
         <motion.div
