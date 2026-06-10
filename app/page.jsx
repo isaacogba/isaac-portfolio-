@@ -28,9 +28,12 @@ export default function Page() {
   return (
     <main className="overflow-x-hidden">
       {/* ===== Home (this file IS the Home page) ===== */}
-      <section id="home" className="w-full bg-transparent text-white  sm:py-7">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col justify-center">
-          <div className="flex flex-col xl:flex-row items-center justify-between gap-8 xl:gap-0 py-12 sm:py-16 xl:py-24">
+      <section
+        id="home"
+        className="w-full bg-[radial-gradient(circle_at_top_left,rgba(187,247,208,0.14),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.13),transparent_28%)] text-white py-10 sm:py-16"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col xl:flex-row items-center justify-between gap-8 xl:gap-0 py-12 sm:py-16 xl:py-24 min-h-[calc(100vh-5rem)]">
             {/* Text */}
             <motion.div
               className="text-center xl:text-left order-2 xl:order-none max-w-xl w-full"
@@ -38,35 +41,37 @@ export default function Page() {
               animate="visible"
               variants={textVariant}
             >
-              <span className="text-sm sm:text-base lg:text-lg font-medium text-accent tracking-wide">
-                Full-Stack Developer
+              <span className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm sm:text-base font-medium tracking-wide text-accent shadow-sm shadow-accent/10">
+                Premium developer portfolio
               </span>
-              <h1 className="text-3xl sm:text-4xl xl:text-6xl font-bold leading-tight mb-4 sm:mb-6">
+              <h1 className="mt-6 text-4xl sm:text-5xl xl:text-6xl font-bold leading-tight tracking-tight mb-4 sm:mb-6">
                 Hello, I&apos;m <br />
                 <span className="text-accent">Isaac Ogba</span>
               </h1>
               <p className="mb-6 sm:mb-8 text-sm sm:text-base text-white/70 leading-relaxed px-4 sm:px-0">
-                I specialize in crafting elegant, performant, and scalable web
-                applications using modern stacks. With expertise in
-                React, Node.js, and Tailwind CSS, I deliver solutions that merge
-                functionality with outstanding user experience.
+                I design modern web experiences for startups, brands, and ambitious teams.
+                Fast, polished, and built with the latest React and Tailwind tooling.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center xl:justify-start gap-4 sm:gap-6">
-                {/* <a href="/Isaac_Ogba_CV.pdf" download className="inline-block w-full sm:w-auto">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="w-full sm:w-auto uppercase flex items-center justify-center gap-2 border-accent text-accent hover:bg-accent hover:text-primary transition-colors"
-                  >
-                    <span>Download CV</span>
-                    <FiDownload className="text-xl" />
-                  </Button>
-                </a> */}
+              <div className="flex flex-col sm:flex-row items-center justify-center xl:justify-start gap-4 sm:gap-5">
+                <a
+                  href="#work"
+                  className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-accent/20 transition hover:bg-accent/90"
+                >
+                  View Work
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm text-white transition hover:border-accent hover:text-accent"
+                >
+                  Let&apos;s Talk
+                </a>
+              </div>
 
+              <div className="mt-8">
                 <Social
-                  containerStyles="flex gap-4 sm:gap-6 justify-center"
-                  iconStyles="flex justify-center items-center w-9 h-9 sm:w-10 sm:h-10 border border-accent rounded-full text-accent text-base sm:text-lg transition-all duration-300 hover:bg-accent hover:text-primary"
+                  containerStyles="flex gap-4 sm:gap-6 justify-center xl:justify-start"
+                  iconStyles="flex justify-center items-center w-10 h-10 border border-white/10 rounded-full text-accent text-lg transition-all duration-300 hover:bg-accent hover:text-primary"
                 />
               </div>
             </motion.div>

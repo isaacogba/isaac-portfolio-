@@ -11,7 +11,10 @@ const links = [
   { name: "contact", path: "#contact" },
 ];
 const Nav = () => {
-  const [activeHash, setActiveHash] = useState("#home")
+  const [activeHash, setActiveHash] = useState(() => {
+    if (typeof window === "undefined") return "#home"
+    return window.location.hash || "#home"
+  })
 
   useEffect(() => {
     const sectionIds = links.map((link) => link.path.replace("#", ""))
@@ -31,7 +34,7 @@ const Nav = () => {
           setActiveHash(`#${highest.target.id}`)
         }
       },
-      { root: null, rootMargin: "-40% 0px -55% 0px", threshold: 0.25 }
+      { root: null, rootMargin: "-50% 0px -40% 0px", threshold: 0.2 }
     )
 
     sections.forEach((section) => observer.observe(section))

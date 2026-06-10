@@ -2,7 +2,6 @@ import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import PageTransition from "@/components/ui/PageTransition";
 import Header from "@/components/ui/Header";
-import Nav from "@/components/ui/Nav";
 
 const JetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],

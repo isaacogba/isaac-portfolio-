@@ -19,7 +19,10 @@ const links = [
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState("#home")
+  const [activeHash, setActiveHash] = useState(() => {
+    if (typeof window === "undefined") return "#home"
+    return window.location.hash || "#home"
+  })
 
   useEffect(() => {
     const sectionIds = links.map((link) => link.hash.replace("#", ""));
@@ -39,7 +42,7 @@ export default function MobileNav() {
           setActiveHash(`#${highest.target.id}`);
         }
       },
-      { root: null, rootMargin: "-40% 0px -55% 0px", threshold: 0.25 }
+      { root: null, rootMargin: "-50% 0px -40% 0px", threshold: 0.2 }
     );
 
     sections.forEach((section) => observer.observe(section));
